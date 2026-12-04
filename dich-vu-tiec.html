@@ -96,22 +96,6 @@ section.block{padding-block:40px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c1{background:#1D2A1E}:root:not([data-theme="light"]) .c2{background:#2C2416}:root:not([data-theme="light"]) .c3{background:#182A2C}:root:not([data-theme="light"]) .c4{background:#2C1F1A}}
 :root[data-theme="dark"] .c1{background:#1D2A1E}:root[data-theme="dark"] .c2{background:#2C2416}:root[data-theme="dark"] .c3{background:#182A2C}:root[data-theme="dark"] .c4{background:#2C1F1A}
 
-/* combos */
-.filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:14px;font-size:.82rem;color:var(--muted)}
-.filters .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,78%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-@media (min-width:900px){.rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}}
-.combo{scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.combo .pic{aspect-ratio:16/10;max-width:100%;display:grid;place-items:center;position:relative}
-.combo .pic svg{width:70%;height:auto}
-.combo .bd{padding:14px;display:grid;gap:8px;align-content:start}
-.combo h3{font-size:1.05rem;font-weight:600}
-.combo .src{font-size:.74rem;color:var(--muted)}
-.combo ul{margin:0;padding-left:1.05em;font-size:.82rem;color:var(--muted);display:grid;gap:2px}
-.combo .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
-.combo .price{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.combo .per{font-size:.72rem;color:var(--muted);font-weight:500;display:block}
-.add{border:0;border-radius:999px;background:var(--lagoon-2);color:var(--bg);padding:8px 14px;font-weight:600;font-size:.82rem}
 
 /* staff calculator */
 .calc{background:var(--lagoon);color:var(--on-lagoon);border-radius:20px;padding:22px;display:grid;gap:22px}
@@ -190,6 +174,7 @@ nav.main a[aria-current="page"]{background:rgba(255,255,255,.14);opacity:1}
 .sum .media{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
 .toggle{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;padding:4px 0 8px}
 .toggle input{width:18px;height:18px;accent-color:var(--lagoon-2)}
+.tabbar{grid-template-columns:repeat(4,1fr)}
 </style>
 
 <div class="demo"><div class="wrap">Bản mẫu giao diện · tên thương hiệu “Đủ Đầy” là tên tạm · mọi giá là giá minh hoạ</div></div>
@@ -197,7 +182,7 @@ nav.main a[aria-current="page"]{background:rgba(255,255,255,.14);opacity:1}
 <header class="top"><div class="wrap">
   <a class="logo" href="trang-chu-mau.html"><b>Đủ Đầy</b><small>Quy Nhơn</small></a>
   <nav class="main" aria-label="Danh mục chính">
-    <a href="trang-chu-mau.html#dich-vu">Dịch vụ</a><a href="trang-chu-mau.html#combo">Combo đi chợ</a><a href="dich-vu-tiec.html" aria-current="page">Tiệc &amp; nhân sự tiệc</a><a href="trang-chu-mau.html#doi-tac">Đối tác</a>
+    <a href="trang-chu-mau.html#dich-vu">Dịch vụ</a><a href="dich-vu-tiec.html" aria-current="page">Tiệc &amp; nhân sự tiệc</a><a href="trang-chu-mau.html#doi-tac">Đối tác</a>
   </nav>
   <span class="spacer"></span>
   <a class="btn" href="#bao-gia" style="padding:8px 14px">Báo giá</a>
@@ -298,7 +283,6 @@ nav.main a[aria-current="page"]{background:rgba(255,255,255,.14);opacity:1}
 
 <nav class="tabbar" aria-label="Điều hướng nhanh">
   <a href="trang-chu-mau.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
-  <a href="trang-chu-mau.html#combo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h16l-2 11H6z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>Đi chợ</a>
   <a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M5 20v-7h14v7M9 13V9m3 4V8m3 5V9"/></svg>Tiệc</a>
   <a href="#bao-gia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Báo giá</a>
   <a href="trang-chu-mau.html#doi-tac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tài khoản</a>
