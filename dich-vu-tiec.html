@@ -1,0 +1,369 @@
+<title>Đủ Đầy Tiệc</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<style>
+/* Layout: mobile-first, một cột 440px trên điện thoại, mở 2–4 cột từ 760px; thanh điều hướng đáy cố định trên điện thoại, header dính trên desktop */
+:root{
+  --bg:#F6F7F3; --surface:#FFFFFF; --ink:#16211F; --muted:#5B6863; --line:#DDE3DE;
+  --lagoon:#0E4E4B; --lagoon-2:#16645F; --lagoon-soft:#E3EFEC;
+  --mango:#D9902A; --mango-ink:#1B1305; --mango-soft:#FBF0DF;
+  --on-lagoon:#F6F7F3; --ok:#2F7D4F;
+  --f-display:"Lora",Georgia,"Times New Roman",serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1615;--surface:#172120;--ink:#E7EEEB;--muted:#9DAEA8;--line:#2A3735;
+  --lagoon:#0B3B39;--lagoon-2:#6FC2B8;--lagoon-soft:#16302D;--mango:#F0B055;--mango-ink:#1B1305;--mango-soft:#33280F;
+  --on-lagoon:#E7EEEB;--ok:#6CC28F;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1615;--surface:#172120;--ink:#E7EEEB;--muted:#9DAEA8;--line:#2A3735;
+  --lagoon:#0B3B39;--lagoon-2:#6FC2B8;--lagoon-soft:#16302D;--mango:#F0B055;--mango-ink:#1B1305;--mango-soft:#33280F;
+  --on-lagoon:#E7EEEB;--ok:#6CC28F;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+@media (min-width:760px){body{padding-bottom:0}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--lagoon)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.2}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mango);outline-offset:2px}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:11px 18px;font-weight:600;font-size:.9rem;background:var(--mango);color:var(--mango-ink);text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}
+.btn.line{background:transparent;color:var(--lagoon-2);box-shadow:inset 0 0 0 1.5px var(--lagoon-2)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--lagoon-2);border-color:var(--lagoon-2);color:var(--bg)}
+.demo{background:var(--mango-soft);color:var(--ink);font-size:.78rem;text-align:center}
+.demo .wrap{padding-block:6px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--lagoon);color:var(--on-lagoon)}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--on-lagoon)}
+.logo b{font-family:var(--f-display);font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.logo small{font-size:.66rem;opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+nav.main{display:none;gap:4px;margin-left:12px}
+nav.main a{text-decoration:none;font-size:.88rem;padding:6px 10px;border-radius:999px;opacity:.9}
+nav.main a:hover{background:rgba(255,255,255,.1)}
+.top .spacer{flex:1}
+.cart{position:relative;background:transparent;border:0;color:var(--on-lagoon);padding:6px}
+.cart span{position:absolute;top:0;right:-2px;background:var(--mango);color:var(--mango-ink);font-size:.65rem;font-weight:700;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+@media (min-width:760px){nav.main{display:flex}}
+
+/* hero */
+.hero{background:var(--lagoon);color:var(--on-lagoon);overflow:hidden}
+.hero .wrap{display:grid;gap:26px;padding-block:28px 40px;align-items:center}
+@media (min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;padding-block:56px 64px}}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:600;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--mango)}
+.hero .sub{opacity:.85;max-width:44ch;font-size:1rem}
+.area{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:12px;display:grid;gap:10px;max-width:460px}
+.area label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.area .row{display:flex;gap:8px}
+.area select{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.area-msg{font-size:.84rem;min-height:1.3em}
+.area-msg.ok{color:var(--ok)}
+.promise{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;opacity:.85}
+.promise span::before{content:"✓ ";color:var(--mango);font-weight:700}
+.tray{width:100%;max-width:420px;justify-self:center;aspect-ratio:1;max-height:420px}
+.tray img{width:100%;height:100%;display:block;object-fit:cover;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+/* ảnh thật: lấp đầy khung, giữ nhãn đè lên */
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* sections */
+section.block{padding-block:40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:600}
+.head p{color:var(--muted);max-width:52ch;font-size:.92rem}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:900px){.svc-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-decoration:none}
+.svc .pic{aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;position:relative}
+.svc .pic svg{width:56%;height:auto}
+.svc .pic .eta{position:absolute;left:8px;bottom:8px;background:var(--surface);color:var(--ink);font-size:.7rem;font-weight:600;border-radius:999px;padding:2px 8px}
+.svc .bd{padding:12px;display:grid;gap:4px;align-content:start}
+.svc h3{font-size:1.05rem;font-weight:600}
+.svc .d{font-size:.78rem;color:var(--muted);line-height:1.45}
+.svc .p{font-size:.84rem;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.svc .p b{color:var(--lagoon-2)}
+.c1{background:#E8F0E2}.c2{background:#F6E9D7}.c3{background:#E1ECEE}.c4{background:#F3E3DC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c1{background:#1D2A1E}:root:not([data-theme="light"]) .c2{background:#2C2416}:root:not([data-theme="light"]) .c3{background:#182A2C}:root:not([data-theme="light"]) .c4{background:#2C1F1A}}
+:root[data-theme="dark"] .c1{background:#1D2A1E}:root[data-theme="dark"] .c2{background:#2C2416}:root[data-theme="dark"] .c3{background:#182A2C}:root[data-theme="dark"] .c4{background:#2C1F1A}
+
+/* combos */
+.filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:14px;font-size:.82rem;color:var(--muted)}
+.filters .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,78%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+@media (min-width:900px){.rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}}
+.combo{scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.combo .pic{aspect-ratio:16/10;max-width:100%;display:grid;place-items:center;position:relative}
+.combo .pic svg{width:70%;height:auto}
+.combo .bd{padding:14px;display:grid;gap:8px;align-content:start}
+.combo h3{font-size:1.05rem;font-weight:600}
+.combo .src{font-size:.74rem;color:var(--muted)}
+.combo ul{margin:0;padding-left:1.05em;font-size:.82rem;color:var(--muted);display:grid;gap:2px}
+.combo .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.combo .price{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.combo .per{font-size:.72rem;color:var(--muted);font-weight:500;display:block}
+.add{border:0;border-radius:999px;background:var(--lagoon-2);color:var(--bg);padding:8px 14px;font-weight:600;font-size:.82rem}
+
+/* staff calculator */
+.calc{background:var(--lagoon);color:var(--on-lagoon);border-radius:20px;padding:22px;display:grid;gap:22px}
+@media (min-width:860px){.calc{grid-template-columns:1fr 1fr;padding:34px;gap:40px}}
+.calc h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:600}
+.calc .muted{opacity:.8;font-size:.9rem}
+.ctl{display:grid;gap:6px}
+.ctl label{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--mango)}
+input[type=range]{width:100%;accent-color:var(--mango)}
+.calc .chips{display:flex;gap:6px;flex-wrap:wrap}
+.calc .chip{background:transparent;color:var(--on-lagoon);border-color:rgba(255,255,255,.3)}
+.calc .chip[aria-pressed="true"]{background:var(--mango);color:var(--mango-ink);border-color:var(--mango)}
+.ticket{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start}
+.ticket .line{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-variant-numeric:tabular-nums;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ticket .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding-top:6px;font-variant-numeric:tabular-nums}
+.ticket .note{font-size:.74rem;color:var(--muted)}
+
+/* party */
+.occ{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.occ .chip{flex:none}
+.party{display:grid;gap:14px}
+@media (min-width:860px){.party{grid-template-columns:1.2fr 1fr}}
+.menu-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:12px}
+.menu-card h3{font-size:1.4rem;font-weight:600}
+.menu-card .from{font-size:.82rem;color:var(--muted)}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:.9rem}
+.dishes li{padding:6px 0;border-bottom:1px solid var(--line)}
+.where{display:grid;gap:10px}
+.opt{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:4px;text-align:left;color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--lagoon-2);background:var(--lagoon-soft)}
+.opt b{font-size:.98rem}
+.opt span{font-size:.8rem;color:var(--muted)}
+
+/* steps & promises */
+.steps{display:grid;gap:12px}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.step .n{font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--mango);font-weight:600}
+.step h3{font-size:1.05rem;font-weight:600;margin-bottom:2px}
+.step p{font-size:.86rem;color:var(--muted)}
+.promises{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media (min-width:900px){.promises{grid-template-columns:repeat(4,1fr)}}
+.promises div{background:var(--surface);padding:16px;display:grid;gap:4px;align-content:start}
+.promises b{font-family:var(--f-display);font-size:1.05rem}
+.promises span{font-size:.8rem;color:var(--muted)}
+.reviews{border:1.5px dashed var(--line);border-radius:var(--r);padding:22px;display:grid;gap:8px;text-align:center;color:var(--muted);font-size:.88rem}
+.partner{background:var(--mango-soft);border-radius:20px;padding:24px;display:grid;gap:14px}
+@media (min-width:760px){.partner{grid-template-columns:1fr auto;align-items:center;padding:32px}}
+.partner h2{font-size:1.6rem;font-weight:600}
+.partner .roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+footer{border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+footer .wrap{padding-block:28px;display:grid;gap:8px}
+
+/* fixed mobile UI */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:8px 0 6px;font-size:.66rem;text-decoration:none;color:var(--muted)}
+.tabbar a.on{color:var(--lagoon-2);font-weight:600}
+.tabbar svg{width:22px;height:22px}
+@media (min-width:760px){.tabbar{display:none}}
+.zalo{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:24;background:var(--mango);color:var(--mango-ink);border:0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:.85rem;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+@media (min-width:760px){.zalo{bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.84rem;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+/* riêng trang tiệc */
+nav.main a[aria-current="page"]{background:rgba(255,255,255,.14);opacity:1}
+.tray.wide{aspect-ratio:4/3;max-width:520px;max-height:none}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.hero .btn.line{color:var(--on-lagoon);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.stepno{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--mango);color:var(--mango-ink);font-family:var(--f-body);font-size:.85rem;font-weight:700;margin-right:8px;vertical-align:middle}
+.calc .stepno{margin-right:6px}
+.sum{display:grid;gap:14px}
+@media (min-width:860px){.sum{grid-template-columns:1fr 1.1fr;align-items:start}}
+.sum .media{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.toggle{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;padding:4px 0 8px}
+.toggle input{width:18px;height:18px;accent-color:var(--lagoon-2)}
+</style>
+
+<div class="demo"><div class="wrap">Bản mẫu giao diện · tên thương hiệu “Đủ Đầy” là tên tạm · mọi giá là giá minh hoạ</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="trang-chu-mau.html"><b>Đủ Đầy</b><small>Quy Nhơn</small></a>
+  <nav class="main" aria-label="Danh mục chính">
+    <a href="trang-chu-mau.html#dich-vu">Dịch vụ</a><a href="trang-chu-mau.html#combo">Combo đi chợ</a><a href="dich-vu-tiec.html" aria-current="page">Tiệc &amp; nhân sự tiệc</a><a href="trang-chu-mau.html#doi-tac">Đối tác</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="btn" href="#bao-gia" style="padding:8px 14px">Báo giá</a>
+</div></header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero"><div class="wrap">
+  <div style="display:grid;gap:18px">
+    <span class="eyebrow" style="color:var(--on-lagoon);opacity:.75">Đặt tiệc · Rửa chén · Phục vụ bàn</span>
+    <h1>Tiệc nhà gọn gàng,<br>khách <em>vui trọn</em>.</h1>
+    <p class="sub">Chọn thực đơn của bếp Đồng Gia Viên, thêm đội rửa chén và phục vụ bàn, nhận một báo giá trọn gói. Tiệc tại nhà, tại nhà hàng, hoặc đầu bếp đến tận bếp nhà chị.</p>
+    <div class="jump"><a class="btn" href="#dat-tiec">Chọn thực đơn</a><a class="btn line" href="#nhan-su">Tính đội phục vụ</a></div>
+    <div class="promise"><span>Cọc tiệc giữ tới khi xong việc</span><span>Có người dự phòng</span><span>Báo giá qua Zalo trong 20 phút</span></div>
+  </div>
+  <div class="tray wide">
+    <img src="anh/dat-tiec.jpg" alt="Bàn tiệc bày sẵn món và ly">
+  </div>
+</div></section>
+
+<!-- BƯỚC 1: THỰC ĐƠN -->
+<section class="block" id="dat-tiec"><div class="wrap">
+  <div class="head"><h2><span class="stepno">1</span>Chọn dịp và thực đơn</h2><p>Thực đơn mẫu do bếp Đồng Gia Viên lên. Chọn tiệc tại nhà hoặc tại nhà hàng.</p></div>
+  <div class="occ" role="group" aria-label="Chọn dịp" id="occ"></div>
+  <div class="party">
+    <div class="menu-card">
+      <span class="eyebrow" id="occEyebrow"></span>
+      <h3 id="occTitle"></h3>
+      <p class="from" id="occFrom"></p>
+      <ul class="dishes" id="occDishes"></ul>
+    </div>
+    <div class="where" role="group" aria-label="Địa điểm">
+      <button class="opt" data-where="home" aria-pressed="true"><b>Tiệc tại nhà</b><span>Bếp nấu sẵn, giao và bày mâm. Thêm đội phục vụ, rửa chén nếu cần.</span></button>
+      <button class="opt" data-where="rest" aria-pressed="false"><b>Tại Đồng Gia Viên</b><span>5 phòng VIP, 2 sảnh lớn. Cách trung tâm khoảng 1 km.</span></button>
+      <button class="opt" data-where="chef" aria-pressed="false"><b>Đầu bếp đến nhà</b><span>Đầu bếp đi chợ, nấu tại bếp nhà chị, dọn dẹp xong mới về.</span></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- BƯỚC 2: NHÂN SỰ -->
+<section class="block" id="nhan-su" style="padding-top:8px"><div class="wrap">
+  <div class="calc">
+    <div style="display:grid;gap:18px;align-content:start">
+      <span class="eyebrow" style="color:var(--on-lagoon);opacity:.7">Nhân sự tiệc</span>
+      <h2><span class="stepno">2</span>Bao nhiêu mâm, em tính đủ người</h2>
+      <p class="muted">Kéo số mâm và giờ làm. Đội được tính theo định mức của nghề tiệc, có trưởng ca khi từ 30 mâm.</p>
+      <div class="ctl"><label for="tables">Số mâm (10 khách/mâm) <output id="tablesOut">20 mâm</output></label><input type="range" id="tables" min="3" max="80" value="20"></div>
+      <div class="ctl"><label for="hours">Thời gian làm <output id="hoursOut">5 giờ</output></label><input type="range" id="hours" min="3" max="10" value="5"></div>
+      <div class="ctl"><label>Loại tiệc</label><div class="chips" role="group" aria-label="Loại tiệc">
+        <button class="chip" data-kind="nha" aria-pressed="true">Tiệc tại nhà</button><button class="chip" data-kind="cuoi" aria-pressed="false">Tiệc cưới</button><button class="chip" data-kind="cty" aria-pressed="false">Tiệc công ty</button></div></div>
+    </div>
+    <div class="ticket" aria-live="polite">
+      <span class="eyebrow">Đội phục vụ · tạm tính</span>
+      <div id="staffLines"></div>
+      <div class="total"><span>Tổng nhân sự</span><span id="staffTotal">0đ</span></div>
+      <p class="note">Đồng phục quần đen, áo trắng. Có người dự phòng nếu nhân viên vắng. Giá minh hoạ.</p>
+      <button class="btn" data-toast="Đã giữ lịch tạm. Tổ điều phối sẽ gọi xác nhận.">Chỉ thuê đội, giữ lịch</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- BƯỚC 3: TRỌN GÓI -->
+<section class="block" id="bao-gia" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2><span class="stepno">3</span>Báo giá trọn gói</h2><p>Gộp thực đơn ở bước 1 và đội phục vụ ở bước 2 thành một báo giá.</p></div>
+  <div class="sum">
+    <div class="media"><img class="photo" loading="lazy" src="anh/rua-chen.jpg" alt="Nhân viên đeo găng rửa chén ở bồn inox"></div>
+    <div class="ticket" aria-live="polite">
+      <span class="eyebrow" id="sumWhere"></span>
+      <label class="toggle"><input type="checkbox" id="withStaff" checked> Thêm đội rửa chén, phục vụ bàn</label>
+      <div id="sumLines"></div>
+      <div class="total"><span>Tổng tạm tính</span><span id="sumTotal">0đ</span></div>
+      <p class="note">Giá minh hoạ. Giá chốt sau khi điều phối gọi xác nhận thực đơn và địa điểm.</p>
+      <button class="btn" data-toast="Đã nhận yêu cầu. Báo giá sẽ gửi qua Zalo trong 20 phút.">Gửi yêu cầu, nhận báo giá trong 20 phút</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- CAM KẾT -->
+<section class="block" style="padding-top:8px"><div class="wrap" style="display:grid;gap:18px">
+  <div class="promises">
+    <div><b>Giữ cọc</b><span>Tiền cọc tiệc chỉ chuyển cho đối tác sau khi tiệc xong.</span></div>
+    <div><b>Có người dự phòng</b><span>Nhân viên vắng, đội dự phòng vào thay trước giờ tiệc.</span></div>
+    <div><b>Đồng phục &amp; hồ sơ</b><span>Nhân viên do nền tảng tuyển, đào tạo, có căn cước và lý lịch.</span></div>
+    <div><b>Làm lại miễn phí</b><span>Dọn chưa sạch, báo trong 24 giờ để làm lại.</span></div>
+  </div>
+  <div class="reviews"><b style="color:var(--ink)">Khu vực đánh giá tiệc</b><span>Sẽ hiện đánh giá thật, có ảnh, sau khi mở bán. Bản mẫu không đặt đánh giá giả.</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b style="color:var(--ink)">Đủ Đầy (tên tạm)</b>
+  <span>Đối tác tiệc: Nhà hàng Đồng Gia Viên, số 1 Trần Văn Dũng, phường Quy Nhơn, tỉnh Gia Lai.</span>
+  <span>Pháp nhân vận hành, hotline, chính sách: chờ chị Vân chốt.</span>
+  <span>Ảnh minh hoạ: Unsplash (giấy phép Unsplash, dùng thương mại miễn phí). Thay bằng ảnh thật của đội ngũ khi mở bán.</span>
+</div></footer>
+
+<button class="zalo" data-toast="Bản mẫu: nút này sẽ mở Zalo OA của thương hiệu.">Chat Zalo</button>
+
+<nav class="tabbar" aria-label="Điều hướng nhanh">
+  <a href="trang-chu-mau.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
+  <a href="trang-chu-mau.html#combo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h16l-2 11H6z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>Đi chợ</a>
+  <a class="on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M5 20v-7h14v7M9 13V9m3 4V8m3 5V9"/></svg>Tiệc</a>
+  <a href="#bao-gia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Báo giá</a>
+  <a href="trang-chu-mau.html#doi-tac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tài khoản</a>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const vnd = n => (Math.round(n/1000)*1000).toLocaleString('vi-VN')+'đ';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast)});
+function press(group,btn){group.forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))}
+
+/* staff calculator */
+let kind='nha',staffTotal=0;
+const rate={wash:90000,serve:95000,lead:150000};
+function renderStaff(){
+  const t=+$('#tables').value,h=+$('#hours').value;
+  $('#tablesOut').textContent=t+' mâm';$('#hoursOut').textContent=h+' giờ';
+  const wash=Math.max(1,Math.ceil(t/12)),serve=Math.max(1,Math.ceil(t/(kind==='cuoi'?4:5))),lead=t>=30?1:0;
+  const surcharge=kind==='cuoi'?1.1:1;
+  const rows=[['Rửa chén',wash,rate.wash],['Phục vụ bàn',serve,rate.serve]];if(lead)rows.push(['Trưởng ca',lead,rate.lead]);
+  let total=0;
+  $('#staffLines').innerHTML=rows.map(([n,q,r])=>{const s=q*r*h*surcharge;total+=s;return `<div class="line"><span>${q} ${n.toLowerCase()} × ${h} giờ</span><span>${vnd(s)}</span></div>`}).join('')+(kind==='cuoi'?'<div class="line"><span>Phụ phí tiệc cưới 10%</span><span>đã gồm</span></div>':'');
+  $('#staffTotal').textContent=vnd(total);
+  staffTotal=total;renderSum();
+}
+$('#tables').addEventListener('input',renderStaff);$('#hours').addEventListener('input',renderStaff);
+$$('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;press($$('[data-kind]'),b);renderStaff()}));
+
+/* party */
+const occs=[
+ {k:'Thôi nôi',t:'Mâm thôi nôi bé gái, bé trai',p:180000,d:['Xôi gấc','Gà luộc lá chanh','Chè đậu trắng','Gỏi ngó sen tôm thịt','Bò nướng lá lốt','Lẩu hải sản','Cá hấp hành gừng','Trái cây']},
+ {k:'Đầy tháng',t:'Mâm cúng và đãi đầy tháng',p:170000,d:['Xôi đậu','Gà luộc','Chè trôi nước','Gỏi cuốn tôm thịt','Canh mọc','Vịt nướng','Mực hấp','Trái cây']},
+ {k:'Sinh nhật',t:'Tiệc sinh nhật gia đình',p:160000,d:['Gỏi xoài khô cá','Gà nướng','Bò nướng','Tôm nướng muối ớt','Cơm chiên hải sản','Lẩu','Bánh kem','Nước ngọt']},
+ {k:'Giỗ',t:'Mâm cỗ đám giỗ',p:150000,d:['Xôi','Gà luộc','Giò lụa','Nem chua','Canh bóng','Vịt quay','Cá kho','Chè']},
+ {k:'BBQ hải sản',t:'BBQ hải sản ngắm biển',p:250000,d:['Tôm hùm Sông Cầu (tuỳ chọn)','Mực nướng sa tế','Hàu nướng mỡ hành','Ghẹ hấp','Sò điệp','Bò nướng','Bắp nướng','Bia, nước ngọt']},
+ {k:'Công ty',t:'Liên hoan cơ quan, công ty',p:220000,d:['Gỏi hải sản','Gà nướng','Bò nướng','Vịt nướng','Cá hấp','Lẩu','Cơm chiên','Trái cây']}
+];
+let occIdx=0,where='home';
+const whereName={home:'Tiệc tại nhà',rest:'Tại Đồng Gia Viên',chef:'Đầu bếp đến nhà'};
+function renderOcc(){
+  $('#occ').innerHTML=occs.map((o,i)=>`<button class="chip" data-occ="${i}" aria-pressed="${i===occIdx}">${o.k}</button>`).join('');
+  const o=occs[occIdx];
+  $('#occEyebrow').textContent='Thực đơn mẫu · 8 món · mâm 10 người';
+  $('#occTitle').textContent=o.t;
+  $('#occFrom').textContent='Từ '+vnd(o.p)+'/khách · đổi món tuỳ ý · giá minh hoạ';
+  $('#occDishes').innerHTML=o.d.map(x=>`<li>${x}</li>`).join('');
+  renderSum();
+}
+$('#occ').addEventListener('click',e=>{const b=e.target.closest('[data-occ]');if(!b)return;occIdx=+b.dataset.occ;renderOcc()});
+$$('[data-where]').forEach(b=>b.addEventListener('click',()=>{where=b.dataset.where;press($$('[data-where]'),b);$('#withStaff').checked=where!=='rest';renderSum()}));
+
+/* trọn gói: thực đơn × số khách + đội phục vụ */
+function renderSum(){
+  const o=occs[occIdx],t=+$('#tables').value,guests=t*10,food=o.p*guests,staffOn=$('#withStaff').checked;
+  $('#sumWhere').textContent=whereName[where]+' · '+o.k+' · '+t+' mâm';
+  const rows=[[`Thực đơn ${o.k.toLowerCase()} × ${guests} khách`,vnd(food)]];
+  if(staffOn)rows.push(['Đội phục vụ (theo bước 2)',vnd(staffTotal)]);
+  else if(where==='rest')rows.push(['Phục vụ tại nhà hàng','nhà hàng lo']);
+  if(where==='chef')rows.push(['Công đầu bếp đến nhà','báo riêng']);
+  $('#sumLines').innerHTML=rows.map(([a,b])=>`<div class="line"><span>${a}</span><span>${b}</span></div>`).join('');
+  $('#sumTotal').textContent=vnd(food+(staffOn?staffTotal:0));
+}
+$('#withStaff').addEventListener('change',renderSum);
+renderOcc();renderStaff();
+</script>
