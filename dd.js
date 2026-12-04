@@ -11,7 +11,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');i
 
 /* 2 trang nằm ở 2 nơi (GitHub Pages / Vercel): trên mạng, đổi link tương đối sang địa chỉ thật của trang kia.
    Chạy ở máy (localhost, file://) thì giữ nguyên link tương đối. */
-const SITE={'trang-chu-mau.html':'https://ngocvandt1-maker.github.io/WEB-DD/trang-chu-mau.html','dich-vu-tiec.html':'https://dtweb-ochre.vercel.app/dich-vu-tiec.html'};
+const SITE={'trang-chu-mau.html':'https://ngocvandt1-maker.github.io/WEB-DD/trang-chu-mau.html','dich-vu.html':'https://ngocvandt1-maker.github.io/WEB-DD/dich-vu.html','dich-vu-tiec.html':'https://dtweb-ochre.vercel.app/dich-vu-tiec.html'};
 (function crossLinks(){
   const h=location.hostname;if(!h||h==='localhost'||h.startsWith('127.')||h.endsWith('.localhost'))return;
   const here=location.pathname.split('/').pop()||'index.html';

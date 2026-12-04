@@ -304,3 +304,31 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;backgrou
 #loginDlg .in{padding-top:0}
 #loginDlg .lhead{margin:0 -26px 6px;height:120px;background:var(--grain),url("anh/thu-gian.jpg") center/cover;border-radius:22px 22px 0 0;position:relative}
 #loginDlg .lhead::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 30%,var(--surface))}
+
+/* thẻ gói (combo) dùng ở cả 2 trang */
+.combos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,82%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-inline:-2px}
+@media (min-width:760px){.combos{grid-auto-columns:minmax(290px,44%)}}
+@media (min-width:1180px){.combos{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible}.combos.four{grid-template-columns:repeat(4,1fr)}}
+.combo{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;position:relative}
+.combo .media{aspect-ratio:16/11}
+.combo .bd{padding:18px;display:grid;gap:12px;align-content:start}
+.combo h3{font-size:1.18rem}
+.combo .for{font-size:.82rem;color:var(--muted)}
+.combo ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.86rem}
+.combo ul li{display:flex;gap:8px;align-items:flex-start}
+.combo ul li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--olive-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-5' fill='none' stroke='%230E6B53' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.combo .ft{display:grid;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.combo .q{font-size:.8rem;color:var(--muted)}
+.combo.hot{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay),var(--shadow)}
+.combo .ribbon{position:absolute;right:12px;top:12px;z-index:2;background:var(--clay);color:var(--clay-ink);font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
+
+/* thẻ dẫn sang trang kia (Đủ Đầy việc nhà ↔ Đủ Đầy Tiệc) */
+.xsite{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
+.xsite:hover{transform:translateY(-3px);border-color:var(--clay)}
+.xsite img{width:96px;height:96px;border-radius:18px;object-fit:cover}
+@media (min-width:700px){.xsite{padding:18px 26px 18px 18px}.xsite img{width:132px;height:110px}}
+.xsite small{display:block;color:var(--clay);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em}
+.xsite b{display:block;font-family:var(--f-display);font-size:clamp(1.1rem,2.6vw,1.4rem);line-height:1.3;margin:2px 0 4px}
+.xsite span span{color:var(--muted);font-size:.88rem}
+.xsite .go{width:44px;height:44px;border-radius:50%;background:var(--clay-grad);color:var(--clay-ink);display:grid;place-items:center;font-size:1.2rem;flex:none}
+@media (max-width:520px){.xsite{grid-template-columns:auto 1fr}.xsite .go{display:none}.xsite img{width:76px;height:76px}}

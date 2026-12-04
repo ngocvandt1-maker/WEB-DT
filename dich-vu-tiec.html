@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dịch vụ &amp; Đặt lịch · Đủ Đầy</title>
-<meta name="description" content="Xem, chọn và đặt dịch vụ dọn nhà, đi chợ hộ, nấu ăn, tiệc tại nhà và đặt tiệc nhà hàng ở Quy Nhơn.">
+<title>Đủ Đầy Tiệc · Nấu ăn, tiệc tại nhà, tiệc nhà hàng</title>
+<meta name="description" content="Thuê người nấu ăn, đặt mâm cỗ, tiệc tại nhà và đặt tiệc nhà hàng ở Quy Nhơn. Xem thực đơn, đặt lịch trực tuyến.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
 <link rel="stylesheet" href="dd.css">
@@ -192,6 +192,16 @@ aside.sum .card.receipt{background-color:var(--olive-deep);background-image:var(
 .receipt .ticket .total span:last-child{font-family:var(--f-display);font-size:1.7rem;color:var(--gold)}
 .receipt .ticket .note{color:color-mix(in srgb,var(--on-deep) 65%,transparent)}
 aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radius:20px}
+/* logo nhà hàng đối tác Đồng Gia Viên */
+.rlogo{position:relative;display:block;width:96px;height:80px}
+.rlogo .lg{position:absolute;right:-8px;bottom:-8px;width:46px!important;height:46px!important;border-radius:50%!important;border:2px solid var(--surface);box-shadow:var(--shadow);background:#fff}
+.dgv-logo{width:84px;height:84px;border-radius:50%;margin-inline:auto;box-shadow:var(--shadow)}
+.partner-line{display:flex;gap:12px;align-items:center}
+.partner-line img{width:48px;height:48px;border-radius:50%;flex:none;background:#fff}
+/* trang này có 3 nhóm: nấu ăn, tiệc tại nhà, nhà hàng */
+@media (min-width:760px){.gtiles{grid-template-columns:repeat(3,1fr)}}
+.gtiles .gtile:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:760px){.gtiles .gtile:last-child:nth-child(odd){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -199,13 +209,13 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
 <div class="demo"><div class="wrap">Bản mẫu giao diện · tên “Đủ Đầy” là tên tạm · giá trên trang là giá minh hoạ</div></div>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="trang-chu-mau.html" aria-label="Đủ Đầy, về trang chủ"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v9.5h12V10"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/></svg></span><span><b>Đủ Đầy</b><small>Quy Nhơn</small></span></a>
+  <a class="logo" href="dich-vu-tiec.html" aria-label="Đủ Đầy Tiệc, về đầu trang"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v9.5h12V10"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/></svg></span><span><b>Đủ Đầy Tiệc</b><small>Quy Nhơn</small></span></a>
   <nav class="main" aria-label="Danh mục chính">
-    <a href="trang-chu-mau.html">Trang chủ</a>
-    <a href="dich-vu-tiec.html#danh-muc" aria-current="page">Dịch vụ</a>
-    <a href="trang-chu-mau.html#goi">Gói dịch vụ</a>
+    <a href="dich-vu-tiec.html" aria-current="page">Trang tiệc</a>
+    <a href="#danh-muc">Thực đơn &amp; dịch vụ</a>
+    <a href="#goi">Gói tiệc</a>
     <a href="dich-vu-tiec.html?dv=tiec#dat-lich">Đặt tiệc</a>
-    <a href="trang-chu-mau.html#gioi-thieu">Giới thiệu</a>
+    <a href="trang-chu-mau.html">Dọn nhà, đi chợ</a>
     <a href="#lien-he">Liên hệ</a>
   </nav>
   <span class="spacer"></span>
@@ -217,11 +227,11 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
 
 <div class="drawer" id="drawer"><div class="scrim"></div><nav class="panel" aria-label="Menu điện thoại">
   <button class="close" aria-label="Đóng menu">×</button>
-  <a href="trang-chu-mau.html">Trang chủ</a>
-  <a href="dich-vu-tiec.html#danh-muc">Dịch vụ</a>
-  <a href="trang-chu-mau.html#goi">Gói dịch vụ</a>
+  <a href="dich-vu-tiec.html">Trang tiệc</a>
+  <a href="#danh-muc">Thực đơn &amp; dịch vụ</a>
+  <a href="#goi">Gói tiệc</a>
   <a href="dich-vu-tiec.html?dv=tiec#dat-lich">Đặt tiệc</a>
-  <a href="trang-chu-mau.html#gioi-thieu">Giới thiệu</a>
+  <a href="trang-chu-mau.html">Dọn nhà, đi chợ</a>
   <a href="#lien-he">Liên hệ</a>
   <a class="btn block" href="dich-vu-tiec.html#dat-lich">Đặt dịch vụ ngay</a>
   <button class="btn ghost block" data-login>Đăng nhập / Đăng ký</button>
@@ -231,14 +241,14 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
 <!-- HERO TRANG -->
 <section class="phero deep"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l5 21 21 7-21 5-5 23-5-23-21-5 21-7z" fill="currentColor"/></svg><div class="wrap">
   <div class="copy rv">
-    <span class="eyebrow">Dịch vụ &amp; đặt lịch</span>
-    <h1>Chọn việc cần làm, <em>đặt lịch trong một phút.</em></h1>
-    <p class="lead">Dọn nhà, đi chợ hộ, nấu ăn, tiệc tại nhà và đặt tiệc nhà hàng. Xem giá tham khảo, chọn giờ, điều phối viên xác nhận trước khi làm.</p>
-    <label class="search"><span class="sr">Tìm dịch vụ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="input" id="q" type="search" placeholder="Tìm: dọn nhà, giặt ủi, cỗ giỗ…" autocomplete="off"></label>
-    <div class="quick" aria-label="Đặt nhanh"><a href="dich-vu-tiec.html?dv=don#dat-lich">Dọn nhà</a><a href="dich-vu-tiec.html?dv=cho#dat-lich">Đi chợ hộ</a><a href="dich-vu-tiec.html?dv=nau#dat-lich">Nấu ăn</a><a href="dich-vu-tiec.html?dv=tiec&amp;dip=gio#dat-lich">Mâm cỗ giỗ</a><a href="dich-vu-tiec.html?dv=nhahang#dat-lich">Tiệc nhà hàng</a></div>
+    <span class="eyebrow">Nấu ăn · Tiệc tại nhà · Tiệc nhà hàng</span>
+    <h1>Bữa cơm, mâm cỗ, buổi tiệc, <em>để chúng tôi lo.</em></h1>
+    <p class="lead">Người nấu đến tận bếp, mâm cỗ giỗ, sinh nhật, họp mặt, đội phục vụ và đặt tiệc nhà hàng. Xem thực đơn, chọn ngày, điều phối viên xác nhận trước khi làm.</p>
+    <label class="search"><span class="sr">Tìm dịch vụ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="input" id="q" type="search" placeholder="Tìm: nấu cơm, cỗ giỗ, sinh nhật…" autocomplete="off"></label>
+    <div class="quick" aria-label="Đặt nhanh"><a href="dich-vu-tiec.html?dv=nau#dat-lich">Nấu ăn</a><a href="dich-vu-tiec.html?dv=tiec&amp;dip=gio#dat-lich">Mâm cỗ giỗ</a><a href="dich-vu-tiec.html?dv=tiec#dat-lich">Tiệc tại nhà</a><a href="dich-vu-tiec.html?dv=nhahang#dat-lich">Tiệc nhà hàng</a><a href="trang-chu-mau.html">Cần dọn nhà, đi chợ? →</a></div>
   </div>
   <div class="collage rv" aria-hidden="true">
-    <div><img src="anh/thu-gian.jpg" alt=""></div><div><img src="anh/hop-mat.jpg" alt=""></div><div><img src="anh/tiec-chung.jpg" alt=""></div>
+    <div><img src="anh/hop-mat.jpg" alt=""></div><div><img src="anh/tiec-chung.jpg" alt=""></div><div><img src="anh/gia-dinh-2.jpg" alt=""></div>
   </div>
 </div></section>
 
@@ -247,7 +257,7 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
 <div class="fbar"><div class="wrap" role="group" aria-label="Lọc theo nhóm dịch vụ" id="filters"></div></div>
 <div class="sec" style="padding-top:28px"><div class="wrap">
   <div class="cards" id="cards"></div>
-  <p class="empty" id="empty" hidden>Chưa có dịch vụ khớp từ khoá. Thử “dọn”, “chợ”, “nấu”, “tiệc”, hoặc nhắn Zalo để được tư vấn.</p>
+  <p class="empty" id="empty" hidden>Chưa có dịch vụ khớp từ khoá. Thử “nấu”, “cỗ”, “sinh nhật”, “nhà hàng”, hoặc nhắn Zalo để được tư vấn.</p>
 </div></div>
 </section>
 
@@ -275,26 +285,6 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
         <div class="pane" data-pane="2" hidden>
           <div class="picked" id="picked"></div>
 
-          <!-- Dọn nhà -->
-          <div class="pane" data-g="don" hidden>
-            <div><h4>Loại nhà</h4><div class="chips" data-group="home"><button type="button" class="chip" data-v="Căn hộ" aria-pressed="true">Căn hộ</button><button type="button" class="chip" data-v="Nhà phố" aria-pressed="false">Nhà phố</button><button type="button" class="chip" data-v="Biệt thự, villa" aria-pressed="false">Biệt thự, villa</button><button type="button" class="chip" data-v="Văn phòng nhỏ" aria-pressed="false">Văn phòng nhỏ</button></div></div>
-            <div class="field"><label for="area">Diện tích</label><select class="input" id="area"><option>Dưới 50 m²</option><option selected>50–80 m²</option><option>80–120 m²</option><option>120–200 m²</option><option>Trên 200 m²</option></select></div>
-            <div class="field" id="hoursF"><span class="lbl">Số giờ cần dọn</span><div class="stepper" data-stepper="hours" data-min="2" data-max="8" data-val="3" data-unit="giờ"></div><span class="hint">Một ca tiêu chuẩn 3 giờ. Nhà trên 80 m² nên chọn từ 4 giờ.</span></div>
-            <div id="freqF"><h4>Tần suất</h4><div class="chips" data-group="freq"><button type="button" class="chip" data-v="1 lần/tuần" aria-pressed="true">1 lần/tuần</button><button type="button" class="chip" data-v="2 lần/tuần" aria-pressed="false">2 lần/tuần</button><button type="button" class="chip" data-v="2 tuần/lần" aria-pressed="false">2 tuần/lần</button></div></div>
-          </div>
-
-          <!-- Đi chợ hộ -->
-          <div class="pane" data-g="cho" hidden>
-            <div class="field"><label for="shopList">Danh sách cần mua</label><textarea class="input" id="shopList" placeholder="VD: 1 kg cá thu, 500 g thịt ba chỉ, 2 bó rau muống, 1 chai nước mắm…"></textarea><span class="hint">Có thể bỏ trống nếu chỉ chọn combo bên dưới.</span></div>
-            <div>
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:end;margin-bottom:10px"><h4 style="margin:0">Hoặc chọn combo có sẵn</h4>
-                <div class="chips" style="gap:6px"><span class="muted" style="font-size:.8rem;align-self:center">Nhà có</span><button type="button" class="chip" data-people="2" aria-pressed="false">2</button><button type="button" class="chip" data-people="4" aria-pressed="true">4</button><button type="button" class="chip" data-people="6" aria-pressed="false">6 người</button>
-                <span class="muted" style="font-size:.8rem;align-self:center;margin-left:6px">Dùng</span><button type="button" class="chip" data-days="1" aria-pressed="false">1 bữa</button><button type="button" class="chip" data-days="3" aria-pressed="true">3 ngày</button><button type="button" class="chip" data-days="7" aria-pressed="false">7 ngày</button></div></div>
-              <div class="mini" id="rail"></div>
-            </div>
-            <div class="field"><label for="budget">Ngân sách tiền hàng dự kiến</label><select class="input" id="budget"><option value="">Chưa xác định</option><option>Dưới 300.000đ</option><option>300.000đ – 500.000đ</option><option>500.000đ – 1.000.000đ</option><option>Trên 1.000.000đ</option></select><span class="hint">Người đi chợ gửi ảnh hàng thật và giá trước khi mua.</span></div>
-          </div>
-
           <!-- Nấu ăn -->
           <div class="pane" data-g="nau" hidden>
             <div class="grid2">
@@ -303,7 +293,7 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
             </div>
             <div><h4>Thực đơn mong muốn</h4><div class="chips" data-group="dishes" data-multi><button type="button" class="chip" data-v="Canh chua cá" aria-pressed="false">Canh chua cá</button><button type="button" class="chip" data-v="Cá kho tộ" aria-pressed="false">Cá kho tộ</button><button type="button" class="chip" data-v="Thịt kho trứng" aria-pressed="false">Thịt kho trứng</button><button type="button" class="chip" data-v="Gà kho gừng" aria-pressed="false">Gà kho gừng</button><button type="button" class="chip" data-v="Rau xào" aria-pressed="false">Rau xào</button><button type="button" class="chip" data-v="Món chay" aria-pressed="false">Món chay</button><button type="button" class="chip" data-v="Món cho bé" aria-pressed="false">Món cho bé</button><button type="button" class="chip" data-v="Ăn kiêng, ít dầu mỡ" aria-pressed="false">Ăn kiêng, ít dầu mỡ</button></div></div>
             <div class="field"><label for="menuOther">Món khác hoặc khẩu vị</label><input class="input" id="menuOther" placeholder="VD: ít cay, không hành, thích món Quy Nhơn"></div>
-            <label class="toggle"><input type="checkbox" id="needShop" checked> Cần đi chợ hộ trước khi nấu</label>
+            <label class="toggle"><input type="checkbox" id="needShop" checked> Người nấu mua sẵn nguyên liệu trước khi đến</label>
           </div>
 
           <!-- Tiệc tại nhà -->
@@ -312,7 +302,7 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
             <div class="menu-card"><span class="eyebrow" id="occEyebrow"></span><h5 id="occTitle"></h5><p class="from" id="occFrom"></p><ul class="dishes" id="occDishes"></ul></div>
             <div><h4>Hình thức</h4><div class="opts two" role="group" aria-label="Hình thức">
               <button type="button" class="opt" data-where="home" aria-pressed="true"><b>Tiệc tại nhà</b><span>Bếp nấu sẵn, giao và bày mâm. Thêm đội phục vụ, rửa chén nếu cần.</span></button>
-              <button type="button" class="opt" data-where="chef" aria-pressed="false"><b>Đầu bếp đến nhà</b><span>Đầu bếp đi chợ, nấu tại bếp nhà bạn, dọn dẹp xong mới về.</span></button></div></div>
+              <button type="button" class="opt" data-where="chef" aria-pressed="false"><b>Đầu bếp đến nhà</b><span>Đầu bếp mua nguyên liệu, nấu tại bếp nhà bạn, dọn dẹp xong mới về.</span></button></div></div>
             <div class="ctl"><label for="tables">Số mâm (10 khách/mâm) <output id="tablesOut">20 mâm</output></label><input type="range" id="tables" min="1" max="80" value="20"></div>
             <div class="subbox">
               <label class="toggle"><input type="checkbox" id="withStaff" checked> Thuê đội phục vụ bàn, rửa chén, dọn sau tiệc</label>
@@ -333,7 +323,7 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
             </div>
             <div><h4>Loại tiệc</h4><div class="chips" id="nhOcc" role="group" aria-label="Loại tiệc nhà hàng"></div></div>
             <div><h4>Chọn nhà hàng</h4><div class="opts" role="group" aria-label="Nhà hàng">
-              <button type="button" class="opt rest" data-rest="dgv" aria-pressed="true"><img src="anh/nha-hang-sanh.jpg" alt=""><span style="display:grid;gap:3px"><b style="color:var(--ink)">Nhà hàng Đồng Gia Viên · đối tác</b><span>5 phòng VIP, 2 sảnh lớn · số 1 Trần Văn Dũng, phường Quy Nhơn</span></span></button>
+              <button type="button" class="opt rest" data-rest="dgv" aria-pressed="true"><span class="rlogo"><img src="anh/nha-hang-sanh.jpg" alt=""><img class="lg" src="anh/logo-dong-gia-vien.jpg" alt="Logo nhà hàng Đồng Gia Viên"></span><span style="display:grid;gap:3px"><b style="color:var(--ink)">Nhà hàng Đồng Gia Viên · đối tác</b><span>5 phòng VIP, 2 sảnh lớn · số 1 Trần Văn Dũng, phường Quy Nhơn</span></span></button>
               <button type="button" class="opt" data-rest="khac" aria-pressed="false"><b>Nhờ điều phối tìm nhà hàng khác</b><span>Đang kết nối thêm nhà hàng đối tác. Điều phối viên gửi lựa chọn phù hợp khu vực và ngân sách.</span></button></div>
               <button type="button" class="link" data-menu style="background:none;border:0;padding:0;margin-top:10px">Xem thực đơn Đồng Gia Viên theo loại tiệc →</button></div>
             <div class="field"><label for="nhBudget">Ngân sách mỗi khách</label><select class="input" id="nhBudget"><option value="">Chưa xác định</option><option>Dưới 150.000đ</option><option>150.000đ – 250.000đ</option><option>250.000đ – 400.000đ</option><option>Trên 400.000đ</option></select></div>
@@ -366,9 +356,15 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
         <h3 id="sumTitle">Chưa chọn dịch vụ</h3>
         <div class="ticket"><div id="sumLines"></div><div class="total"><span>Tạm tính</span><span id="sumTotal">—</span></div><p class="note" id="sumNote">Giá minh hoạ. Giá chốt sau khi điều phối viên xác nhận.</p></div>
       </div>
-      <div class="assure"><span>Không trừ tiền khi gửi yêu cầu</span><span>Điều phối viên xác nhận, báo giá trước khi làm</span><span>Nhân viên có hồ sơ xác minh, đồng phục</span><span>Dọn chưa sạch, báo trong 24 giờ để làm lại</span></div>
+      <div class="assure"><span>Không trừ tiền khi gửi yêu cầu</span><span>Điều phối viên xác nhận, báo giá trước khi làm</span><span>Nhân viên có hồ sơ xác minh, đồng phục</span><span>Thực đơn đổi món tuỳ ý trước ngày tiệc</span></div>
     </aside>
   </div>
+</div></section>
+
+<!-- GÓI TIỆC -->
+<section class="sec tint" id="goi"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Gói tiệc &amp; bữa ăn</span><h2>Gộp sẵn, đặt một lần là xong</h2><p>Mỗi gói kết hợp nhiều việc. Giá báo theo thực đơn và số khách, gửi qua Zalo trước khi làm.</p></div>
+  <div class="combos four" id="combos"></div>
 </div></section>
 
 <!-- CAM KẾT + ĐÁNH GIÁ -->
@@ -379,34 +375,35 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
       <div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Nhân viên được xác minh</b><span>Có căn cước, lý lịch, được đào tạo và mặc đồng phục.</span></div>
       <div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Giữ cọc tiệc</b><span>Tiền cọc tiệc chỉ chuyển cho đối tác sau khi tiệc xong.</span></div>
       <div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><b>Có người dự phòng</b><span>Nhân viên vắng, đội dự phòng vào thay đúng giờ hẹn.</span></div>
-      <div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><b>Làm lại miễn phí</b><span>Dọn chưa sạch, báo trong 24 giờ để làm lại.</span></div>
+      <div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><b>Đổi món tuỳ ý</b><span>Thực đơn mẫu chỉ để tham khảo, đổi món theo khẩu vị gia đình.</span></div>
       <div class="rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><b>Có đánh giá dịch vụ</b><span>Mỗi lần phục vụ đều được khách chấm điểm và nhận xét.</span></div>
     </div>
   </div>
   <div class="reviews rv"><span class="stars" aria-hidden="true">★★★★★</span><b>Khu vực đánh giá thật của khách</b><span>Đánh giá có ảnh sẽ hiện ở đây sau khi mở bán. Bản mẫu không đặt đánh giá giả.</span></div>
   <div class="band rv">
-    <div style="display:grid;gap:10px;position:relative;z-index:1"><h2>Chưa chắc nên chọn gói nào?</h2><p>Xem các combo gộp sẵn ở trang chủ, hoặc nhắn Zalo để điều phối viên tư vấn.</p></div>
-    <div class="acts" style="position:relative;z-index:1"><a class="btn" href="trang-chu-mau.html#goi">Xem gói dịch vụ</a><button class="btn light" data-toast="Bản mẫu: nút này sẽ mở Zalo OA của thương hiệu.">Nhắn Zalo tư vấn</button></div>
+    <div style="display:grid;gap:10px;position:relative;z-index:1"><h2>Chưa chắc nên chọn thực đơn nào?</h2><p>Xem các gói tiệc gộp sẵn, hoặc nhắn Zalo để điều phối viên tư vấn.</p></div>
+    <div class="acts" style="position:relative;z-index:1"><a class="btn" href="#goi">Xem gói tiệc</a><button class="btn light" data-toast="Bản mẫu: nút này sẽ mở Zalo OA của thương hiệu.">Nhắn Zalo tư vấn</button></div>
   </div>
+  <a class="xsite rv" href="trang-chu-mau.html"><img loading="lazy" src="anh/lau-ban.jpg" alt=""><span><small>Đủ Đầy · Dọn nhà, đi chợ hộ</small><b>Cần dọn nhà trước tiệc hay đi chợ hằng ngày?</b><span>Sang trang Đủ Đầy để đặt người dọn dẹp, đi chợ hộ.</span></span><span class="go">→</span></a>
 </div></section>
 </main>
 
 <footer class="foot" id="lien-he"><div class="wrap">
   <div class="cols">
     <div class="brand">
-      <a class="logo" href="trang-chu-mau.html"><span class="mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v9.5h12V10"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/></svg></span><span><b>Đủ Đầy</b><small>Quy Nhơn</small></span></a>
+      <a class="logo" href="dich-vu-tiec.html"><span class="mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v9.5h12V10"/><path d="M9.5 15.5c1.4 1.3 3.6 1.3 5 0"/></svg></span><span><b>Đủ Đầy Tiệc</b><small>Quy Nhơn</small></span></a>
       <p class="quote">Bạn cứ tận hưởng cuộc sống, mọi việc nhà đã có chúng tôi lo.</p>
     </div>
-    <div><h4>Dịch vụ</h4><ul>
-      <li><a href="dich-vu-tiec.html?dv=don#dat-lich">Dọn dẹp nhà cửa</a></li><li><a href="dich-vu-tiec.html?dv=cho#dat-lich">Đi chợ hộ</a></li><li><a href="dich-vu-tiec.html?dv=nau#dat-lich">Nấu ăn tại nhà</a></li><li><a href="dich-vu-tiec.html?dv=tiec#dat-lich">Tiệc tại nhà</a></li><li><a href="dich-vu-tiec.html?dv=nhahang#dat-lich">Đặt tiệc nhà hàng</a></li></ul></div>
-    <div><h4>Đủ Đầy</h4><ul>
-      <li><a href="trang-chu-mau.html#gioi-thieu">Giới thiệu</a></li><li><a href="trang-chu-mau.html#goi">Gói dịch vụ</a></li><li><a href="trang-chu-mau.html#quy-trinh">Quy trình đặt</a></li><li><a href="trang-chu-mau.html#doi-tac">Đối tác</a></li></ul></div>
+    <div><h4>Tiệc &amp; ẩm thực</h4><ul>
+      <li><a href="dich-vu-tiec.html?dv=nau#dat-lich">Nấu ăn tại nhà</a></li><li><a href="dich-vu-tiec.html?dv=tiec&amp;dip=gio#dat-lich">Mâm cỗ giỗ</a></li><li><a href="dich-vu-tiec.html?dv=tiec#dat-lich">Tiệc tại nhà</a></li><li><a href="dich-vu-tiec.html?dv=nhahang#dat-lich">Đặt tiệc nhà hàng</a></li></ul></div>
+    <div><h4>Đủ Đầy · Việc nhà</h4><ul>
+      <li><a href="trang-chu-mau.html">Trang chủ Đủ Đầy</a></li><li><a href="dich-vu.html?dv=don#dat-lich">Dọn dẹp nhà cửa</a></li><li><a href="dich-vu.html?dv=cho#dat-lich">Đi chợ hộ</a></li><li><a href="trang-chu-mau.html#doi-tac">Đối tác</a></li></ul></div>
     <div><h4>Liên hệ</h4><ul>
       <li>Quy Nhơn, Gia Lai</li><li>Hotline: chờ chốt số</li>
       <li><a href="#" data-toast="Bản mẫu: nút này sẽ mở Zalo OA của thương hiệu.">Nhắn Zalo</a></li><li><a href="#" data-login>Đăng nhập / Đăng ký</a></li></ul></div>
   </div>
   <div class="legal">
-    <span>Đủ Đầy (tên tạm) · Pháp nhân vận hành, hotline, chính sách: chờ chị Vân chốt. Đối tác tiệc: Nhà hàng Đồng Gia Viên, số 1 Trần Văn Dũng, phường Quy Nhơn, tỉnh Gia Lai.</span>
+    <span class="partner-line"><img src="anh/logo-dong-gia-vien.jpg" alt="Logo nhà hàng Đồng Gia Viên"><span>Đủ Đầy (tên tạm) · Pháp nhân vận hành, hotline, chính sách: chờ chị Vân chốt. Đối tác tiệc: Nhà hàng Đồng Gia Viên, số 1 Trần Văn Dũng, phường Quy Nhơn, tỉnh Gia Lai.</span></span>
     <span>Ảnh minh hoạ: Unsplash (giấy phép Unsplash, dùng thương mại miễn phí). Thay bằng ảnh thật của đội ngũ khi mở bán.</span>
   </div>
 </div></footer>
@@ -414,7 +411,7 @@ aside.sum .assure{background:var(--surface);box-shadow:var(--shadow);border-radi
 <button class="zalo" data-toast="Bản mẫu: nút này sẽ mở Zalo OA của thương hiệu."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.2-3.6A8 8 0 0 1 4 12z"/></svg>Chat Zalo</button>
 
 <nav class="tabbar" aria-label="Điều hướng nhanh">
-  <a href="trang-chu-mau.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a>
+  <a href="trang-chu-mau.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Việc nhà</a>
   <a class="on" href="#danh-muc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Dịch vụ</a>
   <a class="main-t" href="#dat-lich"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Đặt lịch</a>
   <a href="dich-vu-tiec.html?dv=tiec#dat-lich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 21l3-11 6 6z"/><path d="M14 4v2M18 8h2M17 5l1.5-1.5"/></svg>Đặt tiệc</a>
@@ -436,31 +433,20 @@ const ICON={
  nhahang:'<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>'};
 const svg=(p,w=21)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const GROUPS=[
- {id:'don',name:'Dọn nhà',short:'Theo giờ, tổng vệ sinh, giặt ủi'},
- {id:'cho',name:'Đi chợ hộ',short:'Theo danh sách hoặc combo'},
  {id:'nau',name:'Nấu ăn',short:'Người nấu đến tận nhà'},
  {id:'tiec',name:'Tiệc tại nhà',short:'Cỗ, sinh nhật, đội phục vụ'},
  {id:'nhahang',name:'Đặt tiệc nhà hàng',short:'Tìm nhà hàng, chọn gói'}];
-const RATE_HOUR=80000; /* = 240.000đ/ca 3 giờ (giá minh hoạ đã có) */
-const SHOP_FEE=25000;  /* phí đi chợ hộ từ 25.000đ/đơn (giá minh hoạ đã có) */
+const SHOP_FEE=25000;  /* phí mua nguyên liệu từ 25.000đ/đơn (giá minh hoạ đã có) */
 /* danh mục dịch vụ: price/time chỉ ghi khi đã có số liệu, còn lại ghi cách báo giá */
 const SERVICES=[
- {g:'don',id:'theo-gio',name:'Dọn nhà theo giờ',img:'don-dep-nha.jpg',d:'Lau dọn, hút bụi, sắp xếp đồ đạc theo số giờ bạn chọn.',price:'Từ 240.000đ/ca 3 giờ',time:'Ca 3 giờ, thêm giờ tuỳ chọn',inc:['Lau sàn, hút bụi các phòng','Lau bề mặt, bàn ghế, kệ tủ','Dọn rác, thay túi rác','Sắp xếp đồ đạc gọn gàng']},
- {g:'don',id:'tong-ve-sinh',name:'Tổng vệ sinh nhà cửa',img:'hero-nha-sach.jpg',d:'Làm sạch sâu toàn bộ nhà: bếp, nhà tắm, kính, góc khuất.',price:'Báo giá theo diện tích',time:'Theo diện tích nhà',inc:['Tẩy rửa bếp, nhà tắm','Lau kính, cửa, khung cửa','Vệ sinh góc khuất, gầm giường tủ','Dụng cụ và hoá chất do đội mang theo']},
- {g:'don',id:'dinh-ky',name:'Dọn dẹp định kỳ',img:'hut-bui.jpg',d:'Cố định người dọn, lịch hằng tuần. Không phải đặt lại mỗi lần.',price:'Từ 240.000đ/buổi 3 giờ',time:'1–2 lần/tuần hoặc 2 tuần/lần',inc:['Ưu tiên cùng một nhân viên','Lịch cố định, đổi lịch khi cần','Có người dự phòng khi nhân viên vắng']},
- {g:'don',id:'giat-ui',name:'Giặt giũ và ủi quần áo',img:'giat-ui.jpg',d:'Giặt, phơi, ủi và gấp gọn quần áo ngay tại nhà.',price:'Báo giá theo khối lượng đồ',time:'Kết hợp được với ca dọn nhà',inc:['Phân loại đồ trắng, đồ màu','Giặt máy hoặc giặt tay đồ mỏng','Ủi phẳng, gấp gọn, cất vào tủ']},
- {g:'don',id:'don-tiec',name:'Dọn dẹp trước và sau tiệc',img:'lau-ban.jpg',d:'Chuẩn bị không gian trước tiệc, rửa chén, dọn sạch sau tiệc.',price:'Báo giá theo số khách',time:'Trước hoặc sau giờ tiệc',inc:['Kê bàn ghế, lau dọn trước tiệc','Rửa chén, thu gom rác','Trả lại nhà sạch sẽ sau tiệc']},
- {g:'cho',id:'danh-sach',name:'Đi chợ theo danh sách',img:'di-cho-ho.jpg',d:'Rau củ, thịt, cá, hải sản theo danh sách. Gửi ảnh hàng thật trước khi mua.',price:'Phí từ 25.000đ/đơn + tiền hàng',time:'Giao trong khoảng 2 giờ',inc:['Mua đúng danh sách bạn gửi','Gửi ảnh, giá hàng để duyệt','Giao tận nhà, kèm hoá đơn']},
- {g:'cho',id:'combo',name:'Combo thực phẩm bữa cơm',img:'rau-cu.jpg',d:'Combo định lượng sẵn theo số người, số ngày. Đổi món tự do.',price:'Có giá tạm tính theo combo',time:'Giao trong ngày',inc:['Combo cơm nhà, lẩu hải sản, BBQ, sơ chế sẵn','Định lượng ghi rõ từng món','Giá chốt sau khi gửi ảnh hàng thật']},
- {g:'cho',id:'thiet-yeu',name:'Mua đồ dùng thiết yếu',img:'do-thiet-yeu.jpg',d:'Gạo, dầu ăn, gia vị, đồ dùng gia đình. Mua chung đơn với đi chợ.',price:'Phí từ 25.000đ/đơn + tiền hàng',time:'Giao trong ngày',inc:['Mua ở siêu thị, tạp hoá gần nhà','Đối chiếu hoá đơn khi giao']},
- {g:'nau',id:'com-gia-dinh',name:'Thuê người nấu cơm gia đình',img:'nau-an.jpg',d:'Người nấu đến tận bếp nhà bạn, nấu bữa cơm theo khẩu vị gia đình.',price:'Báo giá theo thực đơn, số người',time:'Theo bữa',inc:['Nấu theo thực đơn bạn chọn','Dọn bếp, rửa dụng cụ sau khi nấu','Có thể kết hợp đi chợ hộ']},
+ {g:'nau',id:'com-gia-dinh',name:'Thuê người nấu cơm gia đình',img:'nau-an.jpg',d:'Người nấu đến tận bếp nhà bạn, nấu bữa cơm theo khẩu vị gia đình.',price:'Báo giá theo thực đơn, số người',time:'Theo bữa',inc:['Nấu theo thực đơn bạn chọn','Dọn bếp, rửa dụng cụ sau khi nấu','Người nấu có thể mua sẵn nguyên liệu']},
  {g:'nau',id:'theo-tuan',name:'Chuẩn bị bữa ăn theo tuần',img:'meal-prep.jpg',d:'Lên thực đơn tuần, nấu và chia hộp từng bữa, cất tủ lạnh.',price:'Báo giá theo số buổi',time:'Theo tuần',inc:['Thực đơn tuần gợi ý sẵn','Nấu, chia hộp theo bữa','Ghi nhãn ngày, cách hâm']},
- {g:'nau',id:'tron-goi',name:'Đi chợ và nấu ăn trọn gói',img:'thai-rau.jpg',d:'Một người lo từ đi chợ đến nấu và dọn bếp.',price:'Báo giá theo thực đơn + phí đi chợ',time:'Theo bữa hoặc theo tuần',inc:['Đi chợ theo thực đơn','Nấu tại nhà','Dọn bếp sau khi nấu']},
- {g:'nau',id:'nau-tiec',name:'Nấu tiệc tại nhà',img:'dau-bep-chao.jpg',d:'Nấu cỗ, lẩu, BBQ cho buổi họp mặt ngay tại bếp nhà bạn.',price:'Báo giá theo thực đơn tiệc',time:'Theo buổi tiệc',inc:['Lên thực đơn theo số khách','Đi chợ, sơ chế, nấu','Có thể thêm đội phục vụ']},
+ {g:'nau',id:'tron-goi',name:'Nấu ăn trọn gói',img:'thai-rau.jpg',d:'Một người lo từ mua nguyên liệu đến nấu và dọn bếp.',price:'Báo giá theo thực đơn + phí mua nguyên liệu',time:'Theo bữa hoặc theo tuần',inc:['Mua nguyên liệu theo thực đơn','Nấu tại nhà','Dọn bếp sau khi nấu']},
+ {g:'nau',id:'nau-tiec',name:'Nấu tiệc tại nhà',img:'dau-bep-chao.jpg',d:'Nấu cỗ, lẩu, BBQ cho buổi họp mặt ngay tại bếp nhà bạn.',price:'Báo giá theo thực đơn tiệc',time:'Theo buổi tiệc',inc:['Lên thực đơn theo số khách','Mua nguyên liệu, sơ chế, nấu','Có thể thêm đội phục vụ']},
  {g:'tiec',id:'co-gio',name:'Đặt mâm cỗ giỗ',img:'mam-co.jpg',d:'Mâm cỗ giỗ truyền thống, mâm 10 người, đổi món tuỳ ý.',price:'Từ 150.000đ/khách',time:'Đặt trước để bếp chuẩn bị',inc:['Xôi, gà luộc, giò lụa, nem chua…','Giao và bày mâm tại nhà','Thêm đội phục vụ, rửa chén nếu cần'],occ:'Giỗ'},
  {g:'tiec',id:'sinh-nhat',name:'Tiệc sinh nhật',img:'banh-sinh-nhat.jpg',d:'Tiệc sinh nhật gia đình, có bánh kem và món nướng.',price:'Từ 160.000đ/khách',time:'Đặt trước để bếp chuẩn bị',inc:['Thực đơn 8 món, có bánh kem','Giao và bày tiệc tại nhà'],occ:'Sinh nhật'},
  {g:'tiec',id:'gia-dinh',name:'Tiệc gia đình, họp mặt',img:'gia-dinh-an-toi.jpg',d:'Thôi nôi, đầy tháng, liên hoan, họp mặt bạn bè.',price:'Theo thực đơn đã chọn',time:'Đặt trước để bếp chuẩn bị',inc:['Nhiều thực đơn mẫu theo dịp','Đổi món tuỳ ý']},
- {g:'tiec',id:'dau-bep',name:'Thuê đầu bếp',img:'dau-bep-bay-mon.jpg',d:'Đầu bếp đi chợ, nấu tại bếp nhà bạn, dọn dẹp xong mới về.',price:'Công đầu bếp báo riêng',time:'Theo buổi tiệc',inc:['Đi chợ theo thực đơn','Nấu tại nhà','Dọn bếp sau tiệc'],where:'chef'},
+ {g:'tiec',id:'dau-bep',name:'Thuê đầu bếp',img:'dau-bep-bay-mon.jpg',d:'Đầu bếp mua nguyên liệu, nấu tại bếp nhà bạn, dọn dẹp xong mới về.',price:'Công đầu bếp báo riêng',time:'Theo buổi tiệc',inc:['Mua nguyên liệu theo thực đơn','Nấu tại nhà','Dọn bếp sau tiệc'],where:'chef'},
  {g:'tiec',id:'phuc-vu',name:'Thuê nhân viên phục vụ',img:'phuc-vu-ban.jpg',d:'Phục vụ bàn, trưởng ca cho tiệc đông. Đồng phục quần đen áo trắng.',price:'Từ 95.000đ/giờ/người',time:'Từ 3 giờ',inc:['Số người tính theo số mâm','Có trưởng ca khi từ 30 mâm','Có người dự phòng']},
  {g:'tiec',id:'don-sau-tiec',name:'Chuẩn bị và dọn dẹp sau tiệc',img:'rua-chen.jpg',d:'Rửa chén, thu dọn, trả lại nhà sạch sau tiệc.',price:'Rửa chén từ 90.000đ/giờ/người',time:'Từ 3 giờ',inc:['Rửa chén, lau dọn','Thu gom rác, phân loại']},
  {g:'nhahang',id:'dgv',name:'Đặt tiệc tại Đồng Gia Viên',img:'nha-hang.jpg',d:'Nhà hàng đối tác: 5 phòng VIP, 2 sảnh lớn, gần trung tâm Quy Nhơn.',price:'Thực đơn từ 150.000đ/khách',time:'Đặt trước theo ngày tổ chức',inc:['Xem thực đơn theo dịp','Chọn số khách, ngày tổ chức','Nhà hàng lo phục vụ']},
@@ -475,14 +461,18 @@ const occs=[
  {k:'BBQ hải sản',t:'BBQ hải sản ngắm biển',p:250000,d:['Tôm hùm Sông Cầu (tuỳ chọn)','Mực nướng sa tế','Hàu nướng mỡ hành','Ghẹ hấp','Sò điệp','Bò nướng','Bắp nướng','Bia, nước ngọt']},
  {k:'Công ty',t:'Liên hoan cơ quan, công ty',p:220000,d:['Gỏi hải sản','Gà nướng','Bò nướng','Vịt nướng','Cá hấp','Lẩu','Cơm chiên','Trái cây']}
 ];
-/* combo đi chợ (giữ từ bản trang chủ trước) */
-const combos=[
- {id:'gd',name:'Combo cơm nhà',img:'combo-com-nha.jpg',perPD:52000,items:p=>[`${(p*0.12).toFixed(1).replace('.',',')} kg thịt ba chỉ, nạc vai`,`${(p*0.15).toFixed(1).replace('.',',')} kg cá thu, cá nục`,`${p*50} g tôm thẻ`,'Rau củ 6 loại, trứng gà ta']},
- {id:'lau',name:'Combo lẩu hải sản',img:'combo-lau-hai-san.jpg',perMeal:125000,items:p=>[`${p*100} g mực lá`,`${p*80} g tôm sú`,`${Math.ceil(p/2)} con ghẹ`,'Nước lẩu, rau, bún']},
- {id:'bbq',name:'Combo BBQ sân nhà',img:'combo-bbq.jpg',perMeal:145000,items:p=>[`${p*120} g ba chỉ bò cuộn nấm`,`${p*100} g sườn heo ướp mật ong`,`${p*80} g tôm, mực nướng`,'Sốt chấm, than, giấy bạc']},
- {id:'ban',name:'Combo người bận rộn',img:'combo-ban-ron.jpg',perPD:68000,items:p=>['Thịt cá đã ướp, chia hộp','Rau đã nhặt, rửa sạch','Gia vị đóng gói theo món',`${p} suất/bữa`]}
+/* gói tiệc & bữa ăn: mở form với dịch vụ chọn sẵn. Giá báo theo yêu cầu, không đặt giá giả. */
+const packs=[
+ {id:'bua-toi',dv:'nau',sub:'com-gia-dinh',name:'Gói Bữa tối sau giờ làm',img:'hero-mam-com.jpg',for:'Cho người hay tăng ca, sống một mình',items:['Mua nguyên liệu trong ngày','Nấu bữa tối, dọn sẵn lên bàn','Rửa chén, lau bếp'],hot:true},
+ {id:'cho-nau',dv:'nau',sub:'tron-goi',name:'Gói Nấu ăn cả tuần',img:'com-viet.jpg',for:'Cho gia đình trẻ, bữa cơm đủ chất',items:['Thực đơn tuần theo khẩu vị','Nấu tại bếp nhà mình','Dọn bếp sau khi nấu']},
+ {id:'tiec-gd',dv:'tiec',sub:'gia-dinh',name:'Gói Tiệc gia đình',img:'combo-lau-hai-san.jpg',for:'Sinh nhật, giỗ, họp mặt nhỏ',items:['Thực đơn mâm cỗ theo dịp','Nhân viên phục vụ bàn','Rửa chén, dọn sau tiệc']},
+ {id:'tron-goi',dv:'tiec',sub:'don-sau-tiec',name:'Gói Tiệc trọn gói',img:'dat-tiec.jpg',for:'Tiệc đông khách, không phải động tay',items:['Đầu bếp hoặc thực đơn nhà hàng','Phục vụ, trưởng ca','Dọn dẹp sau tiệc']}
 ];
-const PACKS={'nha-sach':['don','dinh-ky','Combo Nhà sạch'],'cho-nau':['nau','tron-goi','Combo Đi chợ và nấu ăn'],'bua-toi':['nau','com-gia-dinh','Combo Bữa tối sau giờ làm'],'tiec-gd':['tiec','gia-dinh','Combo Tiệc gia đình'],'tron-goi':['tiec','don-sau-tiec','Combo Tiệc trọn gói']};
+const PACKS=Object.fromEntries(packs.map(p=>[p.id,[p.dv,p.sub,p.name]]));
+$('#combos').innerHTML=packs.map(p=>`<article class="card lift combo${p.hot?' hot':''}">${p.hot?'<span class="ribbon">Được chọn nhiều</span>':''}
+  <div class="media"><img loading="lazy" src="anh/${p.img}" alt=""></div>
+  <div class="bd"><h3>${p.name}</h3><p class="for">${p.for}</p><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  <div class="ft"><span class="q">Giá: báo theo thực đơn và số khách, gửi trước khi làm</span><a class="btn ${p.hot?'':'olive '}block" href="dich-vu-tiec.html?dv=${p.dv}&goi=${p.id}#dat-lich">Chọn gói này</a></div></div></article>`).join('');
 
 /* ================= DANH MỤC + LỌC ================= */
 let filter='all';
@@ -524,7 +514,7 @@ $$('dialog.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.ta
 $('#detailDlg').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){$('#detailDlg').close();bookService(b.dataset.book)}});
 
 /* ================= FORM ĐẶT LỊCH ================= */
-let G='don',SUB='theo-gio',STEP=1,PACK=null;
+let G='nau',SUB='com-gia-dinh',STEP=1,PACK=null;
 $('#gtiles').innerHTML=GROUPS.map(g=>`<button type="button" class="gtile" data-g="${g.id}" aria-pressed="false"><span class="ic">${svg(ICON[g.id])}</span><b>${g.name}</b><small>${g.short}</small></button>`).join('');
 function setGroup(g,sub){
   G=g;SUB=sub||subsOf(g)[0].id;
@@ -540,7 +530,6 @@ function applySub(){
   if(SUB==='phuc-vu'||SUB==='don-sau-tiec'){$('#withStaff').checked=true}
   if(G==='nhahang')setRest(SUB==='tim'?'khac':'dgv');
   if(G==='nau')$('#needShop').checked=SUB==='tron-goi'||$('#needShop').checked;
-  $('#hoursF').hidden=!['theo-gio','dinh-ky'].includes(SUB);$('#freqF').hidden=SUB!=='dinh-ky';
   $('#sessF').hidden=SUB!=='theo-tuan';
   $('#picked').innerHTML=`<img src="anh/${s.img}" alt=""><div><b>${s.name}</b><small>${gName(G)} · ${s.price}</small></div><button type="button" class="btn ghost sm" data-goto="1">Đổi</button>`;
   $$('[data-pane="2"] [data-g]').forEach(p=>p.hidden=p.dataset.g!==G);
@@ -561,7 +550,6 @@ function goStep(n){
 $('#wiz').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b&&+b.dataset.goto<=STEP){goStep(+b.dataset.goto);scrollToWiz()}});
 $('#back').addEventListener('click',()=>{goStep(STEP-1);scrollToWiz()});
 $('#next').addEventListener('click',()=>{
-  if(STEP===2&&G==='cho'&&!$('#shopList').value.trim()&&!basket.size){toast('Nhập danh sách cần mua hoặc chọn ít nhất 1 combo');$('#shopList').focus();return}
   if(STEP<3){goStep(STEP+1);scrollToWiz();return}
   submit();
 });
@@ -578,20 +566,6 @@ $$('[data-stepper]').forEach(s=>{const d=s.dataset;s.innerHTML=`<button type="bu
   const show=()=>s.querySelector('output').textContent=d.val+' '+d.unit;show();
   s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=+(d.step||1),v=+d.val+(b.getAttribute('aria-label')==='Tăng'?st:-st);d.val=Math.min(+d.max,Math.max(+d.min,v));show();update()})});
 const val=k=>+$(`[data-stepper="${k}"]`).dataset.val;
-
-/* đi chợ: combo có sẵn */
-let people=4,days=3;const basket=new Map();
-function comboPrice(c){if(c.perPD)return days===1?c.perPD*people/2.5:c.perPD*people*days;return c.perMeal*people*(days===7?2:1)}
-function renderCombos(){
-  $('#rail').innerHTML=combos.map(c=>{const party=!c.perPD,label=party?(days===7?'2 lần nấu':'1 lần nấu'):(days===1?'1 bữa':days+' ngày');
-    return `<article class="fc"><div class="media"><img loading="lazy" src="anh/${c.img}" alt=""></div><div class="bd"><h5>${c.name}</h5><ul>${c.items(people).map(i=>`<li>${i}</li>`).join('')}</ul>
-    <div class="ft"><span class="price">${vnd(comboPrice(c))}<small>${people} người · ${label} · tạm tính</small></span><button type="button" class="btn sm olive add" data-add="${c.id}" aria-pressed="${basket.has(c.id)}">${basket.has(c.id)?'Đã chọn':'Thêm'}</button></div></div></article>`}).join('');
-  basket.forEach((v,k)=>basket.set(k,comboPrice(combos.find(c=>c.id===k))));update();
-}
-$$('[data-people]').forEach(b=>b.addEventListener('click',()=>{people=+b.dataset.people;press($$('[data-people]'),b);renderCombos()}));
-$$('[data-days]').forEach(b=>b.addEventListener('click',()=>{days=+b.dataset.days;press($$('[data-days]'),b);renderCombos()}));
-$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const c=combos.find(x=>x.id===b.dataset.add);
-  basket.has(c.id)?basket.delete(c.id):(basket.set(c.id,comboPrice(c)),toast('Đã thêm '+c.name));renderCombos()});
 
 /* tiệc: thực đơn + đội phục vụ (giữ công thức bản trước) */
 let occIdx=3,where='home',kind='nha',staffTotal=0,rest='dgv',nhOcc=3;
@@ -625,33 +599,20 @@ $('#nhOcc').addEventListener('click',e=>{const b=e.target.closest('[data-nocc]')
 function setRest(r){rest=r;press($$('[data-rest]'),$(`[data-rest="${r}"]`));update()}
 $$('[data-rest]').forEach(b=>b.addEventListener('click',()=>{SUB=b.dataset.rest==='dgv'?'dgv':'tim';applySub()}));
 $('[data-menu]').addEventListener('click',()=>{const o=occs[nhOcc];SUB='dgv';applySub();
-  $('#menuBody').innerHTML=`<span class="eyebrow">Đồng Gia Viên · ${o.k}</span><h3 id="mTitle">${o.t}</h3><p class="muted" style="font-size:.86rem">Từ ${vnd(o.p)}/khách · mâm 10 người · giá minh hoạ</p><ul class="dishes">${o.d.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn block" data-close>Chọn thực đơn này</button>`;
+  $('#menuBody').innerHTML=`<img class="dgv-logo" src="anh/logo-dong-gia-vien.jpg" alt="Logo nhà hàng Đồng Gia Viên"><span class="eyebrow">Đồng Gia Viên · ${o.k}</span><h3 id="mTitle">${o.t}</h3><p class="muted" style="font-size:.86rem">Từ ${vnd(o.p)}/khách · mâm 10 người · giá minh hoạ</p><ul class="dishes">${o.d.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn block" data-close>Chọn thực đơn này</button>`;
   $('#menuDlg').showModal()});
-['#shopList','#budget','#menuOther','#needShop','#tBudget','#nhArea','#nhBudget','#area'].forEach(s=>$(s).addEventListener('input',update));
+['#menuOther','#needShop','#tBudget','#nhArea','#nhBudget'].forEach(s=>$(s).addEventListener('input',update));
 
 /* ================= TÓM TẮT + GIÁ TẠM TÍNH ================= */
 function summary(){
   const s=SERVICES.find(x=>x.id===SUB),L=[];let total=null,note='Giá minh hoạ. Giá chốt sau khi điều phối viên xác nhận.';
   if(PACK)L.push(['Gói đã chọn',PACK]);
-  if(G==='don'){
-    L.push(['Nhà',pick('home')+' · '+$('#area').value]);
-    if(['theo-gio','dinh-ky'].includes(SUB)){const h=val('hours');L.push([`${h} giờ × ${vnd(RATE_HOUR)}`,vnd(h*RATE_HOUR)]);total=h*RATE_HOUR;
-      if(SUB==='dinh-ky'){L.push(['Tần suất',pick('freq')]);note='Giá mỗi buổi. '+note}}
-    else note='Báo giá theo diện tích và hiện trạng nhà, gửi qua Zalo trước khi làm.';
-  }
-  if(G==='cho'){
-    L.push(['Phí đi chợ hộ',vnd(SHOP_FEE)]);total=SHOP_FEE;
-    basket.forEach((p,id)=>{L.push([combos.find(c=>c.id===id).name,vnd(p)]);total+=p});
-    if($('#shopList').value.trim())L.push(['Hàng theo danh sách','theo hoá đơn']);
-    if($('#budget').value)L.push(['Ngân sách dự kiến',$('#budget').value]);
-    note='Tiền hàng theo danh sách tính theo hoá đơn thật, có ảnh trước khi mua.';
-  }
   if(G==='nau'){
     L.push(['Số người ăn',val('eaters')+' người']);
     if(SUB==='theo-tuan')L.push(['Số buổi',val('sessions')+' buổi/tuần']);
     const ds=picks('dishes');if(ds.length)L.push(['Món chọn',ds.length+' món']);
-    if($('#needShop').checked)L.push(['Phí đi chợ hộ',vnd(SHOP_FEE)]);
-    note='Công nấu báo theo thực đơn và số người. Tiền hàng tính theo hoá đơn.';
+    if($('#needShop').checked)L.push(['Phí mua nguyên liệu',vnd(SHOP_FEE)]);
+    note='Công nấu báo theo thực đơn và số người. Tiền nguyên liệu tính theo hoá đơn.';
   }
   if(G==='tiec'){
     const o=occs[occIdx],t=+$('#tables').value,guests=t*10,food=o.p*guests,st=$('#withStaff').checked;
@@ -705,16 +666,16 @@ const WD=['CN','T2','T3','T4','T5','T6','T7'],iso=d=>{const x=new Date(d);x.setM
 $('#days').innerHTML=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);
   return `<button type="button" class="day" data-date="${iso(d)}" aria-pressed="false" aria-label="${d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'})}"><small>${i===0?'Hôm nay':i===1?'Mai':WD[d.getDay()]}</small><b>${d.getDate()}</b><span>Th ${d.getMonth()+1}</span></button>`}).join('');
 $('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;press($$('#days .day'),b);$('#date').value=b.dataset.date;$('#days').removeAttribute('aria-invalid')});
-renderCards();renderOcc();renderStaff();renderCombos();
+renderCards();renderOcc();renderStaff();
 function applyParams(sp){
   const dv=sp.get('dv'),goi=sp.get('goi'),dip=sp.get('dip');
   if(goi&&PACKS[goi]){const [g,sub,n]=PACKS[goi];PACK=n;setGroup(g,sub);if(goi==='bua-toi')$('#needShop').checked=true;if(goi==='tiec-gd'||goi==='tron-goi')$('#withStaff').checked=true;goStep(2);return}
   PACK=null;
-  if(dv&&GROUPS.some(g=>g.id===dv)){setGroup(dv,dip==='gio'?'co-gio':undefined);goStep(2)}else{setGroup('don');goStep(1)}
+  if(dv&&GROUPS.some(g=>g.id===dv)){setGroup(dv,dip==='gio'?'co-gio':undefined);goStep(2)}else{setGroup('nau');goStep(1)}
 }
 applyParams(new URLSearchParams(location.search));
 /* link ?dv=… ngay trên trang này: đổi dịch vụ, không tải lại trang */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="dich-vu-tiec.html?"]');if(!a||new URL(a.href,location.href).pathname!==location.pathname)return;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="?"]');if(!a||new URL(a.href,location.href).pathname!==location.pathname)return;
   e.preventDefault();const u=new URL(a.href,location.href);history.replaceState(null,'',u.search+u.hash);applyParams(u.searchParams);$('#dat-lich').scrollIntoView({behavior:'smooth'})});
 </script>
 </body>
