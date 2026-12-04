@@ -322,7 +322,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:40px;backgrou
 .combo.hot{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay),var(--shadow)}
 .combo .ribbon{position:absolute;right:12px;top:12px;z-index:2;background:var(--clay);color:var(--clay-ink);font-size:.72rem;font-weight:700;border-radius:999px;padding:5px 11px}
 
-/* thẻ dẫn sang trang kia (Đủ Đầy việc nhà ↔ Đủ Đầy Tiệc) */
+/* thẻ dẫn sang trang kia (Đủ Đầy việc nhà ↔ Đồng Gia Viên) */
 .xsite{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
 .xsite:hover{transform:translateY(-3px);border-color:var(--clay)}
 .xsite img{width:96px;height:96px;border-radius:18px;object-fit:cover}
