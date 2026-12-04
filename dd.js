@@ -9,9 +9,9 @@ function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.i
   t.textContent=msg;t.hidden=false;t.style.animation='none';t.offsetHeight;t.style.animation='';clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b){e.preventDefault();toast(b.dataset.toast)}});
 
-/* 2 trang nằm ở 2 nơi (GitHub Pages / Vercel): trên mạng, đổi link tương đối sang địa chỉ thật của trang kia.
-   Chạy ở máy (localhost, file://) thì giữ nguyên link tương đối. */
-const SITE={'trang-chu-mau.html':'https://ngocvandt1-maker.github.io/WEB-DD/trang-chu-mau.html','dich-vu.html':'https://ngocvandt1-maker.github.io/WEB-DD/dich-vu.html','dich-vu-tiec.html':'https://dtweb-ochre.vercel.app/dich-vu-tiec.html'};
+/* Đủ Đầy (dọn nhà, đi chợ) và Đồng Gia Viên (tiệc) là 2 web riêng, không dẫn link sang nhau.
+   Trên GitHub Pages, đổi link giữa các trang Đủ Đầy sang địa chỉ đầy đủ. Chạy ở máy thì giữ link tương đối. */
+const SITE={'trang-chu-mau.html':'https://ngocvandt1-maker.github.io/WEB-DD/trang-chu-mau.html','dich-vu.html':'https://ngocvandt1-maker.github.io/WEB-DD/dich-vu.html'};
 (function crossLinks(){
   const h=location.hostname;if(!h||h==='localhost'||h.startsWith('127.')||h.endsWith('.localhost'))return;
   const here=location.pathname.split('/').pop()||'index.html';
